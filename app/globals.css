@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
+/*
+  Dark mode is intentionally disabled site-wide (light-only UI).
+  The footer keeps its own dark background via hardcoded bg-slate-900.
+*/
+
+/* Register CSS custom properties for fonts injected by Next.js font loader */
+@theme {
+  --font-inter: var(--font-inter);
+  --font-merriweather: var(--font-merriweather);
+}
+
+/* Expose font families as Tailwind utilities: font-inter, font-merriweather */
+@utility font-inter {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+@utility font-merriweather {
+  font-family: var(--font-merriweather), Georgia, 'Times New Roman', serif;
+}
+
+/* ========================================
+   Pike County Church of Christ – Global Styles
+   ======================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Light mode palette */
+  --bg-primary: #f9fafb;
+  --bg-secondary: #ffffff;
+  --text-primary: #1a202c;
+  --text-secondary: #4a5568;
+  --accent-blue: #2563eb;
+  --accent-blue-light: #dbeafe;
+  --accent-sky: #0ea5e9;
+  --accent-gold: #b45309;
+  --accent-gold-light: #fef3c7;
+  --border: #e5e7eb;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  /* Dark mode palette */
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --accent-blue: #60a5fa;
+  --accent-blue-light: #1e3a5f;
+  --accent-sky: #38bdf8;
+  --accent-gold: #fbbf24;
+  --accent-gold-light: #1c1a07;
+  --border: #334155;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Smooth scrolling for the whole page */
+html {
+  scroll-behavior: smooth;
 }
 
+/* Base body styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  line-height: 1.6;
+}
+
+/* Smooth color transitions for dark/light mode switching */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Custom utility: fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s ease-out forwards;
+}
+
+/* Staggered animation delays for lists */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* Hero text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Scripture quote style */
+.scripture-quote {
+  border-left: 4px solid var(--accent-gold);
+  padding-left: 1.25rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+/* Card hover lift effect */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Section divider */
+.section-divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #0ea5e9);
+  border-radius: 999px;
+  margin: 0 auto 2rem;
 }
